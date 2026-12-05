@@ -31,6 +31,7 @@ class OrderPage(BasePage):
     @allure.step('Выбрать станцию метро из списка в поле формы заказа')
     def metro_station_choose(self):
         self.click_element(OrderLocators.METRO_STATION)
+        self.send_keys_to_element(OrderLocators.METRO_STATION, 'Красные')
         self.click_element(OrderLocators.STATION_CHOICE)
 
     @allure.step('Ввести номер телефона в поле формы заказа')
@@ -77,7 +78,6 @@ class OrderPage(BasePage):
     def click_confirm_order_button_in_order_form(self):
         self.click_element(OrderLocators.CONFIRM_BUTTON_IN_CONFIRM_POPUP)
 
-    @allure.step('Получить текст заголовка об успешном оформлении заказа во всплывающем окне')
-    def check_successful_order_text(self):
-        self._wait_for_element(OrderLocators.SUCCESS_ORDER_POPUP_HEADER)
-        return self.get_text_from_element(OrderLocators.SUCCESS_ORDER_POPUP_HEADER)
+    @allure.step('Проверка появления всплывающего окна об успешном оформлени заказа')
+    def check_successful_order_popup(self):
+        return self._wait_for_element(OrderLocators.SUCCESS_ORDER_POPUP_HEADER)

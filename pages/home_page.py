@@ -16,23 +16,6 @@ class HomePage(BasePage):
         self._wait_for_element(answer_locator)
         return self.get_text_from_element(answer_locator)
 
-    @allure.step('Получить адрес открытой после перенаправления страницы')
-    def get_url_of_redirect_page(self):
-        original_window = self.driver.current_window_handle
-        new_window = None
-        for window_handle in self.driver.window_handles:
-            if window_handle != original_window:
-                new_window = window_handle
-                break
-        if new_window is None:
-            raise RuntimeError("Не найдена вторая вкладка для получения URL редиректа")
-        self.driver.switch_to.window(new_window)
-        self.wait_page_load()
-        redirected_url = self.get_url_of_page()
-        self.driver.close()
-        self.driver.switch_to.window(original_window)
-        return redirected_url
-
     @allure.step('Нажать на кнопку Заказать в шапке страницы')
     def click_on_order_button_in_header(self):
         self.click_element(HomePageLocators.ORDER_BUTTON_IN_HEADER)
@@ -56,3 +39,7 @@ class HomePage(BasePage):
         raw_text = self.get_text_from_element(HomePageLocators.HOME_PAGE_MAIN_HEADER)
         clean_text = " ".join(raw_text.split())
         return clean_text
+
+    @allure.step('Получить адрес открывшейся страницы')
+    def get_opened_page_url(self):
+        return self.get_url_of_redirect_page()

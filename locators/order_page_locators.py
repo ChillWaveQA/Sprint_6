@@ -7,7 +7,7 @@ class OrderLocators:
     LAST_NAME = (By.XPATH, "//input[@placeholder='* Фамилия']")
     ADDRESS = (By.XPATH, "//input[@placeholder='* Адрес: куда привезти заказ']")
     #METRO_STATION = (By.XPATH, "//input[@placeholder='* Станция метро']")
-    METRO_STATION = (By.CSS_SELECTOR, ".select-search__value")
+    METRO_STATION = (By.CSS_SELECTOR, 'input[placeholder="* Станция метро"]')
     STATION_CHOICE = (By.XPATH, "//button[contains(@class, 'Order_SelectOption')][.//div[normalize-space()='Красные Ворота']]")
     PHONE = (By.XPATH, "//input[@placeholder='* Телефон: на него позвонит курьер']")
     BUTTON_NEXT = (By.XPATH, "//button[contains(text(), 'Далее')]")

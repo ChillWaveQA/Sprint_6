@@ -13,7 +13,7 @@ class TestsRedirection:
         home_page = HomePage(driver)
         home_page.open()
         home_page.click_yandex_logo()
-        checked_url = home_page.get_url_of_redirect_page()
+        checked_url = home_page.get_opened_page_url()
         assert "dzen.ru" in checked_url, (f"Ожидался переход на Яндекс.Дзен. Фактический URL: {checked_url}")
 
     @allure.title('Тест возврата на главную страницу Самоката при нажатии на логотип "Самокат"')

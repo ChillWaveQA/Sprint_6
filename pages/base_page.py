@@ -2,7 +2,7 @@ import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 
-TIMEOUT = 20
+TIMEOUT = 10
 
 class BasePage:
     def __init__(self, driver, url):
@@ -45,3 +45,20 @@ class BasePage:
     def get_url_of_page(self):
         current_url = self.driver.current_url
         return current_url
+
+    @allure.step('Получить адрес открытой после перенаправления страницы')
+    def get_url_of_redirect_page(self):
+        original_window = self.driver.current_window_handle
+        new_window = None
+        for window_handle in self.driver.window_handles:
+            if window_handle != original_window:
+                new_window = window_handle
+                break
+        if new_window is None:
+            raise RuntimeError("Не найдена вторая вкладка для получения URL редиректа")
+        self.driver.switch_to.window(new_window)
+        self.wait_page_load()
+        redirected_url = self.get_url_of_page()
+        self.driver.close()
+        self.driver.switch_to.window(original_window)
+        return redirected_url
